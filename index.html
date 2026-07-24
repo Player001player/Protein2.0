@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Белковый экспресс — закрепление знаний</title>
+<style>
+:root{
+  --navy:#082c4f;
+  --blue:#0b6b9d;
+  --cyan:#18a7b8;
+  --gold:#ffcc4d;
+  --white:#ffffff;
+  --glass:rgba(255,255,255,.90);
+  --shadow:0 20px 55px rgba(1,35,60,.25);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--navy);overflow:hidden}
+body{
+  background:
+    linear-gradient(135deg,rgba(0,39,70,.74),rgba(0,122,151,.52)),
+    url("https://skillbox.ru/upload/setka_images/14450326052025_c2fc3cad45e4179e3f2d1a19f490a345374b199e.png")
+    center/cover no-repeat fixed;
+}
+body:before{
+  content:"";
+  position:fixed;inset:0;
+  background:
+    radial-gradient(circle at 12% 20%,rgba(255,255,255,.18),transparent 28%),
+    radial-gradient(circle at 88% 78%,rgba(255,204,77,.16),transparent 25%);
+  pointer-events:none;
+}
+.app{height:100%;padding:2.2vh 2.4vw;display:flex;flex-direction:column;gap:1.8vh}
+.header{
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--glass);border:1px solid rgba(255,255,255,.7);
+  border-radius:22px;padding:1.2vh 1.5vw;box-shadow:var(--shadow);
+  backdrop-filter:blur(10px)
+}
+.title-wrap h1{margin:0;font-size:clamp(24px,2.5vw,48px);line-height:1}
+.title-wrap p{margin:.45vh 0 0;font-size:clamp(13px,1.05vw,20px);font-weight:700;color:#28708d}
+.badge{
+  min-width:210px;text-align:center;border-radius:18px;
+  background:linear-gradient(135deg,var(--navy),var(--cyan));color:#fff;
+  padding:1vh 1vw;font-weight:900;letter-spacing:.4px;font-size:clamp(13px,1vw,19px)
+}
+.grid{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:1.25vw;min-height:0}
+.card{
+  border:0;cursor:pointer;position:relative;overflow:hidden;
+  border-radius:26px;padding:1.2vw;
+  background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(232,249,252,.91));
+  box-shadow:var(--shadow);border:2px solid rgba(255,255,255,.82);
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  transition:.22s transform,.22s box-shadow,.22s filter;
+  min-width:0;
+}
+.card:hover,.card:focus{transform:translateY(-8px) scale(1.015);box-shadow:0 28px 70px rgba(1,35,60,.34);filter:saturate(1.08);outline:none}
+.card.done:after{
+  content:"✓ ПРОЙДЕНО";position:absolute;top:14px;right:-39px;transform:rotate(35deg);
+  background:#12a56b;color:#fff;padding:7px 48px;font-weight:900;font-size:12px;
+}
+.num{
+  position:absolute;left:14px;top:14px;width:40px;height:40px;border-radius:13px;
+  display:grid;place-items:center;background:linear-gradient(135deg,var(--navy),var(--cyan));
+  color:#fff;font-weight:1000;font-size:20px
+}
+.card h2{margin:1.6vh 0 .4vh;text-align:center;font-size:clamp(17px,1.35vw,26px);line-height:1.05}
+.card small{font-size:clamp(12px,.85vw,16px);font-weight:800;color:#4c7a8d}
+.visual{width:100%;height:48%;min-height:160px;display:grid;place-items:center}
+.visual svg{width:94%;height:94%;filter:drop-shadow(0 10px 10px rgba(0,64,92,.17))}
+.hint{
+  background:#eefafd;border-radius:14px;padding:.8vh .75vw;text-align:center;
+  width:100%;font-weight:800;font-size:clamp(12px,.85vw,16px);color:#326b81
+}
+.footer{
+  display:flex;justify-content:center;align-items:center;color:#fff;font-weight:800;
+  text-shadow:0 2px 12px rgba(0,0,0,.4);font-size:clamp(12px,.9vw,18px)
+}
+
+/* modal */
+.modal{
+  position:fixed;inset:0;display:none;align-items:center;justify-content:center;
+  padding:3vh 3vw;background:rgba(0,22,40,.82);backdrop-filter:blur(8px);z-index:20
+}
+.modal.open{display:flex}
+.panel{
+  width:min(1180px,94vw);height:min(760px,90vh);border-radius:30px;
+  background:linear-gradient(160deg,rgba(255,255,255,.98),rgba(232,249,252,.97));
+  box-shadow:0 35px 100px rgba(0,0,0,.4);padding:2.2vh 2.2vw;
+  display:grid;grid-template-columns:38% 62%;gap:2vw;position:relative;overflow:hidden;
+}
+.close{
+  position:absolute;right:18px;top:16px;border:0;background:#e9f6f8;color:var(--navy);
+  width:46px;height:46px;border-radius:14px;font-size:24px;font-weight:900;cursor:pointer;z-index:3
+}
+.left{
+  border-radius:24px;background:linear-gradient(160deg,#08385f,#0b9aad);
+  color:#fff;padding:2vh 1.4vw;display:flex;flex-direction:column;align-items:center;justify-content:center
+}
+.left h2{text-align:center;font-size:clamp(22px,2vw,38px);margin:1vh 0}
+.left .bigsvg{width:100%;height:50%}
+.progress{display:flex;gap:9px;margin-top:1vh}
+.dot{width:15px;height:15px;border-radius:50%;background:rgba(255,255,255,.28)}
+.dot.active{background:var(--gold);transform:scale(1.18)}
+.dot.complete{background:#69e3ad}
+.right{display:flex;flex-direction:column;justify-content:center;padding:2vh 1vw}
+.kicker{font-size:clamp(14px,1vw,19px);font-weight:900;color:var(--cyan);letter-spacing:1px;text-transform:uppercase}
+.question{
+  font-size:clamp(28px,2.6vw,52px);font-weight:950;line-height:1.12;
+  margin:1.8vh 0 2vh;min-height:4.5em;display:flex;align-items:center
+}
+.timer-wrap{display:flex;align-items:center;gap:1.2vw;margin-bottom:1.8vh}
+.timer{
+  width:112px;height:112px;border-radius:50%;display:grid;place-items:center;
+  background:conic-gradient(var(--gold) 360deg,#dfeef2 0deg);
+  position:relative;box-shadow:0 12px 25px rgba(0,67,95,.18)
+}
+.timer:before{content:"";position:absolute;inset:10px;border-radius:50%;background:#fff}
+.timer span{position:relative;font-size:42px;font-weight:1000;color:var(--navy)}
+.status{font-size:clamp(16px,1.25vw,23px);font-weight:800;color:#3c7084}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{
+  border:0;border-radius:15px;padding:14px 22px;font-size:18px;font-weight:900;cursor:pointer
+}
+.primary{background:linear-gradient(135deg,var(--navy),var(--cyan));color:#fff}
+.secondary{background:#e9f4f6;color:var(--navy)}
+.danger{background:#ffecde;color:#a54d19}
+.answer{
+  margin-top:1.5vh;border-left:5px solid var(--gold);background:#fff8df;
+  padding:1.2vh 1vw;border-radius:12px;font-size:clamp(15px,1.05vw,20px);
+  font-weight:700;display:none
+}
+.answer.show{display:block}
+@media(max-width:900px){
+  html,body{overflow:auto}
+  .app{min-height:100%}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .panel{grid-template-columns:1fr;height:auto;max-height:94vh;overflow:auto}
+  .left{min-height:270px}
+}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="header">
+    <div class="title-wrap">
+      <h1>Белковый экспресс</h1>
+      <p>Выберите структуру и ответьте устно на 3 вопроса</p>
+    </div>
+    <div class="badge">⏱ 10 секунд на вопрос</div>
+  </header>
+
+  <section class="grid">
+    <button class="card" data-index="0">
+      <span class="num">1</span>
+      <h2>Первичная структура</h2>
+      <small>Последовательность аминокислот</small>
+      <div class="visual">
+        <svg viewBox="0 0 500 280" aria-label="Первичная структура">
+          <defs><linearGradient id="g1" x1="0" x2="1"><stop stop-color="#12a7b7"/><stop offset="1" stop-color="#ff9d42"/></linearGradient></defs>
+          <path d="M45 148 C110 70,180 220,250 132 S390 85,455 150" fill="none" stroke="url(#g1)" stroke-width="16" stroke-linecap="round"/>
+          <g fill="#fff" stroke="#0d6387" stroke-width="5">
+            <circle cx="55" cy="139" r="20"/><circle cx="108" cy="111" r="20"/><circle cx="165" cy="156" r="20"/>
+            <circle cx="224" cy="158" r="20"/><circle cx="278" cy="113" r="20"/><circle cx="337" cy="111" r="20"/>
+            <circle cx="397" cy="136" r="20"/><circle cx="450" cy="151" r="20"/>
+          </g>
+          <g font-size="17" font-weight="900" fill="#082c4f" text-anchor="middle">
+            <text x="55" y="145">R₁</text><text x="108" y="117">R₂</text><text x="165" y="162">R₃</text>
+            <text x="224" y="164">R₄</text><text x="278" y="119">R₅</text><text x="337" y="117">R₆</text>
+            <text x="397" y="142">R₇</text><text x="450" y="157">R₈</text>
+          </g>
+        </svg>
+      </div>
+      <div class="hint">Нажмите, чтобы открыть вопросы</div>
+    </button>
+
+    <button class="card" data-index="1">
+      <span class="num">2</span>
+      <h2>Вторичная структура</h2>
+      <small>α-спираль и β-слой</small>
+      <div class="visual">
+        <svg viewBox="0 0 500 280" aria-label="Вторичная структура">
+          <path d="M120 235 C40 195,200 165,120 125 S200 55,120 25" fill="none" stroke="#18a7b8" stroke-width="22" stroke-linecap="round"/>
+          <g stroke="#ff8f4b" stroke-width="4" stroke-dasharray="7 7">
+            <line x1="103" y1="205" x2="151" y2="205"/><line x1="103" y1="155" x2="151" y2="155"/>
+            <line x1="103" y1="105" x2="151" y2="105"/><line x1="103" y1="55" x2="151" y2="55"/>
+          </g>
+          <g transform="translate(245,35)">
+            <path d="M0 10 L190 10 L160 45 L0 45 Z" fill="#65b5d7"/>
+            <path d="M25 75 L215 75 L185 110 L25 110 Z" fill="#9dd5e7"/>
+            <path d="M0 140 L190 140 L160 175 L0 175 Z" fill="#65b5d7"/>
+            <g stroke="#ff8f4b" stroke-width="4" stroke-dasharray="6 6">
+              <line x1="55" y1="46" x2="55" y2="74"/><line x1="110" y1="46" x2="110" y2="74"/><line x1="165" y1="46" x2="165" y2="74"/>
+              <line x1="55" y1="111" x2="55" y2="139"/><line x1="110" y1="111" x2="110" y2="139"/><line x1="165" y1="111" x2="165" y2="139"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="hint">Нажмите, чтобы открыть вопросы</div>
+    </button>
+
+    <button class="card" data-index="2">
+      <span class="num">3</span>
+      <h2>Третичная структура</h2>
+      <small>Пространственная глобула</small>
+      <div class="visual">
+        <svg viewBox="0 0 500 280" aria-label="Третичная структура">
+          <path d="M85 160 C45 55,160 25,188 108 C205 155,118 194,162 235 C205 275,274 216,250 165 C225 110,300 60,355 98 C420 142,364 234,294 224 C238 216,240 145,310 143 C380 141,430 90,406 50"
+          fill="none" stroke="#efaa4d" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+          <g fill="#37a5bc" stroke="#fff" stroke-width="4">
+            <circle cx="144" cy="75" r="15"/><circle cx="191" cy="195" r="15"/><circle cx="338" cy="103" r="15"/><circle cx="307" cy="220" r="15"/>
+          </g>
+          <g fill="#8cc66c" stroke="#fff" stroke-width="4">
+            <circle cx="110" cy="170" r="15"/><circle cx="265" cy="112" r="15"/><circle cx="370" cy="190" r="15"/>
+          </g>
+          <g stroke="#8d5bb3" stroke-width="6"><line x1="188" y1="108" x2="250" y2="165"/><line x1="294" y1="224" x2="355" y2="98"/></g>
+        </svg>
+      </div>
+      <div class="hint">Нажмите, чтобы открыть вопросы</div>
+    </button>
+
+    <button class="card" data-index="3">
+      <span class="num">4</span>
+      <h2>Четвертичная структура</h2>
+      <small>Комплекс субъединиц</small>
+      <div class="visual">
+        <svg viewBox="0 0 500 280" aria-label="Четвертичная структура">
+          <g fill="none" stroke-width="22" stroke-linecap="round">
+            <path d="M75 108 C42 35,150 24,174 91 C194 145,120 178,78 136" stroke="#ef9c3e"/>
+            <path d="M290 92 C328 22,428 46,410 115 C397 165,324 170,286 130" stroke="#4b9fcd"/>
+            <path d="M88 215 C37 165,120 110,177 147 C220 175,188 248,122 244" stroke="#df5b7b"/>
+            <path d="M291 193 C328 132,420 150,418 218 C417 266,333 270,292 228" stroke="#8f64bb"/>
+          </g>
+          <g fill="#d9404c" stroke="#fff" stroke-width="4">
+            <circle cx="130" cy="108" r="16"/><circle cx="355" cy="106" r="16"/><circle cx="133" cy="201" r="16"/><circle cx="356" cy="207" r="16"/>
+          </g>
+        </svg>
+      </div>
+      <div class="hint">Нажмите, чтобы открыть вопросы</div>
+    </button>
+  </section>
+
+  <footer class="footer">💡 После ответа нажмите «Следующий вопрос». Таймер автоматически сбрасывается до 10 секунд.</footer>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="panel">
+    <button class="close" id="closeBtn" aria-label="Закрыть">×</button>
+    <section class="left">
+      <div class="kicker">Устный блиц</div>
+      <h2 id="modalTitle"></h2>
+      <div class="bigsvg" id="modalVisual"></div>
+      <div class="progress" id="progress"></div>
+    </section>
+    <section class="right">
+      <div class="kicker" id="questionNo">Вопрос 1 из 3</div>
+      <div class="question" id="questionText"></div>
+      <div class="timer-wrap">
+        <div class="timer" id="timer"><span id="seconds">10</span></div>
+        <div class="status" id="status">Отвечайте устно. Время пошло!</div>
+      </div>
+      <div class="actions">
+        <button class="btn secondary" id="restartBtn">↻ Сбросить таймер</button>
+        <button class="btn danger" id="answerBtn">Показать ориентир ответа</button>
+        <button class="btn primary" id="nextBtn">Следующий вопрос →</button>
+      </div>
+      <div class="answer" id="answerBox"></div>
+    </section>
+  </div>
+</div>
+
+<script>
+const data = [
+  {
+    title:"Первичная структура",
+    questions:[
+      "Что представляет собой первичная структура белка?",
+      "Какая связь соединяет аминокислоты в полипептидной цепи?",
+      "Почему изменение порядка аминокислот может изменить свойства белка?"
+    ],
+    answers:[
+      "Это последовательность аминокислотных остатков в полипептидной цепи.",
+      "Аминокислоты соединяются ковалентной пептидной связью.",
+      "Последовательность определяет дальнейшее сворачивание и пространственную форму белка, а значит — его функцию."
+    ]
+  },
+  {
+    title:"Вторичная структура",
+    questions:[
+      "Какие основные формы вторичной структуры существуют?",
+      "Какие связи удерживают α-спираль и β-складчатый слой?",
+      "Между какими группами полипептидной цепи образуются эти связи?"
+    ],
+    answers:[
+      "Основные формы — α-спираль и β-складчатый слой.",
+      "Вторичную структуру преимущественно удерживают водородные связи.",
+      "Они возникают между группами C=O и N–H пептидного остова."
+    ]
+  },
+  {
+    title:"Третичная структура",
+    questions:[
+      "Что представляет собой третичная структура белка?",
+      "Какие взаимодействия стабилизируют третичную структуру?",
+      "Где обычно располагаются гидрофобные радикалы в глобулярном белке?"
+    ],
+    answers:[
+      "Это трёхмерная укладка одной полипептидной цепи в компактную пространственную форму.",
+      "Её стабилизируют водородные, ионные, гидрофобные и дисульфидные взаимодействия.",
+      "Гидрофобные радикалы преимущественно скрыты внутри глобулы, вдали от воды."
+    ]
+  },
+  {
+    title:"Четвертичная структура",
+    questions:[
+      "Из чего формируется четвертичная структура белка?",
+      "Какой белок является классическим примером четвертичной структуры?",
+      "Почему гемоглобин нельзя представить одной полипептидной цепью?"
+    ],
+    answers:[
+      "Она образуется из нескольких взаимодействующих полипептидных субъединиц.",
+      "Классический пример — гемоглобин.",
+      "Гемоглобин состоит из четырёх субъединиц: двух α- и двух β-цепей."
+    ]
+  }
+];
+
+const cards=[...document.querySelectorAll(".card")];
+const modal=document.getElementById("modal");
+const title=document.getElementById("modalTitle");
+const visual=document.getElementById("modalVisual");
+const qNo=document.getElementById("questionNo");
+const qText=document.getElementById("questionText");
+const seconds=document.getElementById("seconds");
+const timerEl=document.getElementById("timer");
+const statusEl=document.getElementById("status");
+const progress=document.getElementById("progress");
+const answerBox=document.getElementById("answerBox");
+const nextBtn=document.getElementById("nextBtn");
+let currentStructure=0,currentQuestion=0,timeLeft=10,interval=null;
+
+function openStructure(i){
+  currentStructure=i; currentQuestion=0;
+  title.textContent=data[i].title;
+  visual.innerHTML=cards[i].querySelector(".visual").innerHTML;
+  modal.classList.add("open");
+  renderQuestion();
+}
+function renderQuestion(){
+  clearInterval(interval);
+  const item=data[currentStructure];
+  qNo.textContent=`Вопрос ${currentQuestion+1} из 3`;
+  qText.textContent=item.questions[currentQuestion];
+  answerBox.textContent="Ориентир ответа: "+item.answers[currentQuestion];
+  answerBox.classList.remove("show");
+  document.getElementById("answerBtn").textContent="Показать ориентир ответа";
+  nextBtn.textContent=currentQuestion===2 ? "Завершить ✓" : "Следующий вопрос →";
+  progress.innerHTML=item.questions.map((_,i)=>`<span class="dot ${i<currentQuestion?'complete':i===currentQuestion?'active':''}"></span>`).join("");
+  startTimer();
+}
+function startTimer(){
+  clearInterval(interval); timeLeft=10;
+  statusEl.textContent="Отвечайте устно. Время пошло!";
+  updateTimer();
+  interval=setInterval(()=>{
+    timeLeft--;
+    updateTimer();
+    if(timeLeft<=0){
+      clearInterval(interval);
+      statusEl.textContent="Время вышло! Завершите мысль и переходите дальше.";
+    }
+  },1000);
+}
+function updateTimer(){
+  seconds.textContent=timeLeft;
+  const deg=Math.max(0,timeLeft/10*360);
+  timerEl.style.background=`conic-gradient(#ffcc4d ${deg}deg,#dfeef2 ${deg}deg)`;
+}
+cards.forEach((c,i)=>c.addEventListener("click",()=>openStructure(i)));
+document.getElementById("closeBtn").onclick=()=>{clearInterval(interval);modal.classList.remove("open")};
+document.getElementById("restartBtn").onclick=startTimer;
+document.getElementById("answerBtn").onclick=(e)=>{
+  answerBox.classList.toggle("show");
+  e.target.textContent=answerBox.classList.contains("show")?"Скрыть ориентир ответа":"Показать ориентир ответа";
+};
+nextBtn.onclick=()=>{
+  if(currentQuestion<2){currentQuestion++;renderQuestion()}
+  else{
+    cards[currentStructure].classList.add("done");
+    clearInterval(interval);modal.classList.remove("open");
+  }
+};
+modal.addEventListener("click",e=>{if(e.target===modal){clearInterval(interval);modal.classList.remove("open")}});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){clearInterval(interval);modal.classList.remove("open")}
+  if(modal.classList.contains("open") && e.key==="ArrowRight") nextBtn.click();
+  if(modal.classList.contains("open") && e.code==="Space"){e.preventDefault();startTimer();}
+});
+</script>
+</body>
+</html>
